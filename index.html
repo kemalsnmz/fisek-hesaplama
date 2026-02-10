@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Üretim Hesaplama Aracı</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="icon.svg">
+    <link rel="manifest" href="manifest.json">
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js');
+        }
+    </script>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Fişek Planlaması</h1>
+            <p>%80 ZSR ve %20 MKE</p>
+        </header>
+
+        <section class="input-section">
+            <div class="input-group">
+                <label for="totalQuantity">Tahsis Edilen Fişek (Adet)</label>
+                <input type="text" id="totalQuantity" placeholder="Örn: 1.000.000" inputmode="numeric">
+            </div>
+            <div class="input-group">
+                <label for="qualityPercentage">ZSR Fişek Hedef Oranı (%)</label>
+                <div class="range-wrapper">
+                    <input type="range" id="qualityPercentage" min="0" max="100" value="80">
+                    <span id="percentageValue">80%</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="results-grid">
+            <!-- A Kalite Card -->
+            <div class="card quality-a">
+                <div class="card-header">
+                    <h2>ZSR Fişek</h2>
+                    <div class="badge">Yaklaşık <span id="displayPercentageA">80</span>%</div>
+                </div>
+                <div class="card-body">
+                    <div class="result-item total-row">
+                        <span>Toplam ZSR Adeti:</span>
+                        <strong id="totalA">0</strong>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="pack-list">
+                        <div class="pack-item">
+                            <span class="pack-label">90.000'lik Palet:</span>
+                            <div class="pack-values">
+                                <span class="pack-count" id="countA90k">0</span>
+                                <span class="pack-subtotal" id="totalA90k">(0)</span>
+                            </div>
+                        </div>
+                        <div class="pack-item">
+                            <span class="pack-label">1.500'lük Koli:</span>
+                            <div class="pack-values">
+                                <span class="pack-count" id="countA1500">0</span>
+                                <span class="pack-subtotal" id="totalA1500">(0)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- B Kalite Card -->
+            <div class="card quality-b">
+                <div class="card-header">
+                    <h2>MKE Fişek</h2>
+                    <div class="badge">Kalan</div>
+                </div>
+                <div class="card-body">
+                    <div class="result-item total-row">
+                        <span>Toplam MKE Adeti:</span>
+                        <strong id="totalB">0</strong>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="pack-list">
+                        <div class="pack-item">
+                            <span class="pack-label">90.000'lik Palet:</span>
+                            <div class="pack-values">
+                                <span class="pack-count" id="countB90k">0</span>
+                                <span class="pack-subtotal" id="totalB90k">(0)</span>
+                            </div>
+                        </div>
+                        <div class="pack-item">
+                            <span class="pack-label">1.500'lük Koli:</span>
+                            <div class="pack-values">
+                                <span class="pack-count" id="countB1500">0</span>
+                                <span class="pack-subtotal" id="totalB1500">(0)</span>
+                            </div>
+                        </div>
+                        <div class="pack-item">
+                            <span class="pack-label">500'lük PVC:</span>
+                            <div class="pack-values">
+                                <span class="pack-count" id="countB500">0</span>
+                                <span class="pack-subtotal" id="totalB500">(0)</span>
+                            </div>
+                        </div>
+                        <div class="pack-item">
+                            <span class="pack-label">50'lik Kutu:</span>
+                            <div class="pack-values">
+                                <span class="pack-count" id="countB50">0</span>
+                                <span class="pack-subtotal" id="totalB50">(0)</span>
+                            </div>
+                        </div>
+                        <div class="pack-item">
+                            <span class="pack-label">1'lik Tane:</span>
+                            <div class="pack-values">
+                                <span class="pack-count" id="countB1">0</span>
+                                <span class="pack-subtotal" id="totalB1">(0)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
